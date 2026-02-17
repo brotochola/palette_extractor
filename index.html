@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Palette Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0e10;
+    --surface: #18181c;
+    --border: #2a2a32;
+    --text: #e8e8ec;
+    --muted: #6b6b80;
+    --accent: #c8f060;
+    --accent2: #60c8f0;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  header {
+    text-align: center;
+    padding-top: 1rem;
+  }
+
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    letter-spacing: -0.03em;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  header h1 span { color: var(--accent); }
+
+  header p {
+    color: var(--muted);
+    font-size: 0.78rem;
+    margin-top: 0.5rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    width: 100%;
+    max-width: 860px;
+  }
+
+  .card-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .card-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Drop zone */
+  .dropzone {
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    padding: 3rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dropzone:hover, .dropzone.dragging {
+    border-color: var(--accent);
+    background: rgba(200, 240, 96, 0.04);
+  }
+
+  .dropzone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .dropzone .icon {
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+    filter: grayscale(1) brightness(0.5);
+  }
+
+  .dropzone p { color: var(--muted); font-size: 0.8rem; }
+  .dropzone p strong { color: var(--accent); font-weight: 500; }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin-top: 1.5rem;
+  }
+
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 140px;
+  }
+
+  label {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  label span {
+    color: var(--accent);
+    font-size: 0.8rem;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 3px;
+    background: var(--border);
+    border-radius: 99px;
+    outline: none;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.3); }
+
+  select {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    outline: none;
+    cursor: pointer;
+  }
+
+  select:focus { border-color: var(--accent); }
+
+  button {
+    background: var(--accent);
+    color: #111;
+    border: none;
+    border-radius: 6px;
+    padding: 0.6rem 1.5rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: opacity 0.15s, transform 0.15s;
+    white-space: nowrap;
+    align-self: flex-end;
+  }
+
+  button:hover { opacity: 0.85; transform: translateY(-1px); }
+  button:active { transform: translateY(0); }
+  button:disabled { opacity: 0.3; cursor: default; transform: none; }
+
+  /* Pixel grid */
+  #pixel-grid-wrap {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  #pixel-grid-wrap.visible { display: flex; }
+
+  .grid-and-image {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .grid-section { flex: 1; min-width: 160px; }
+  .grid-section p { font-size: 0.65rem; color: var(--muted); margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; }
+
+  #preview-img {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    display: block;
+  }
+
+  #pixel-grid {
+    display: grid;
+    gap: 3px;
+  }
+
+  .pixel-cell {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    position: relative;
+    cursor: default;
+    transition: transform 0.15s;
+  }
+
+  .pixel-cell:hover { transform: scale(1.15); z-index: 1; }
+
+  .pixel-cell::after {
+    content: attr(data-hex);
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #000;
+    color: #fff;
+    font-size: 0.55rem;
+    padding: 2px 5px;
+    border-radius: 3px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+    z-index: 10;
+  }
+
+  .pixel-cell:hover::after { opacity: 1; }
+
+  /* Extracted colors */
+  .color-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .color-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+  }
+
+  .color-chip .swatch {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.15s;
+  }
+
+  .color-chip:hover .swatch { transform: scale(1.1); }
+
+  .color-chip .hex {
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* Palette harmony */
+  .harmony-tabs {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+  }
+
+  .tab {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 0.3rem 0.9rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tab.active, .tab:hover {
+    background: var(--accent);
+    color: #111;
+    border-color: var(--accent);
+  }
+
+  .palette-row {
+    display: flex;
+    gap: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 80px;
+    margin-bottom: 1rem;
+  }
+
+  .palette-swatch {
+    flex: 1;
+    position: relative;
+    transition: flex 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 6px;
+  }
+
+  .palette-swatch:hover { flex: 2; }
+
+  .palette-swatch .label {
+    font-size: 0.55rem;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    transition: opacity 0.2s;
+    mix-blend-mode: difference;
+    color: white;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  }
+
+  .palette-swatch:hover .label { opacity: 1; }
+
+  #copy-toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--accent);
+    color: #111;
+    padding: 0.5rem 1.2rem;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    pointer-events: none;
+    opacity: 0;
+    transition: all 0.25s;
+    z-index: 999;
+  }
+
+  #copy-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  canvas { display: none; }
+
+  @media (max-width: 560px) {
+    body { padding: 1rem; }
+    .card { padding: 1.2rem; }
+    .grid-and-image { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Palette <span>Lab</span></h1>
+  <p>Extract · Analyze · Harmonize</p>
+</header>
+
+<!-- Upload -->
+<div class="card">
+  <div class="card-title">01 — Image Input</div>
+
+  <div class="dropzone" id="dropzone">
+    <input type="file" id="file-input" accept="image/*" />
+    <div class="icon">🖼</div>
+    <p><strong>Click or drag</strong> an image here</p>
+    <p>PNG, JPG, GIF, WebP…</p>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <label>Grid size — <span id="grid-val">4</span> × <span id="grid-val2">4</span></label>
+      <input type="range" id="grid-size" min="2" max="16" step="1" value="4" />
+    </div>
+    <div class="control-group">
+      <label>Color clusters to keep</label>
+      <select id="color-count">
+        <option value="1">1 — single avg</option>
+        <option value="3" selected>3 — trio</option>
+        <option value="5">5 — pentad</option>
+        <option value="8">8 — full range</option>
+      </select>
+    </div>
+    <button id="analyze-btn" disabled>Analyze →</button>
+  </div>
+</div>
+
+<!-- Pixel grid preview -->
+<div class="card" id="pixel-grid-wrap">
+  <div class="card-title">02 — Pixel Sampling</div>
+  <div class="grid-and-image">
+    <div class="grid-section">
+      <p>Original</p>
+      <img id="preview-img" alt="preview" />
+    </div>
+    <div class="grid-section">
+      <p>Downsampled grid</p>
+      <div id="pixel-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Extracted colors -->
+<div class="card" id="extracted-wrap" style="display:none">
+  <div class="card-title">03 — Extracted Colors</div>
+  <div class="color-strip" id="color-strip"></div>
+</div>
+
+<!-- Harmony palettes -->
+<div class="card" id="harmony-wrap" style="display:none">
+  <div class="card-title">04 — Generated Harmonies</div>
+  <div class="harmony-tabs" id="harmony-tabs"></div>
+  <div class="palette-row" id="palette-row"></div>
+  <div id="palette-hex" style="display:flex;gap:1rem;flex-wrap:wrap;"></div>
+</div>
+
+<canvas id="canvas"></canvas>
+<div id="copy-toast">Copied!</div>
+
+<script>
+/* ─────────────────────────────────────────────────────────────
+   COLOR MATH UTILITIES
+───────────────────────────────────────────────────────────── */
+
+/**
+ * Convert an RGB color object to a CSS hex string.
+ * @param {{r:number, g:number, b:number}} rgb
+ * @returns {string} e.g. "#a3f091"
+ */
+function rgbToHex({ r, g, b }) {
+  return '#' + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * Parse a CSS hex string into an RGB object.
+ * @param {string} hex
+ * @returns {{r:number, g:number, b:number}}
+ */
+function hexToRgb(hex) {
+  const n = parseInt(hex.replace('#', ''), 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+
+/**
+ * Convert RGB (0–255) to HSL (h: 0–360, s: 0–1, l: 0–1).
+ * @param {{r:number, g:number, b:number}} rgb
+ * @returns {{h:number, s:number, l:number}}
+ */
+function rgbToHsl({ r, g, b }) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  let h, s;
+  const l = (max + min) / 2;
+  if (max === min) {
+    h = s = 0;
+  } else {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+      case g: h = ((b - r) / d + 2) / 6; break;
+      case b: h = ((r - g) / d + 4) / 6; break;
+    }
+    h *= 360;
+  }
+  return { h, s, l };
+}
+
+/**
+ * Convert HSL (h: 0–360, s: 0–1, l: 0–1) back to RGB (0–255).
+ * @param {{h:number, s:number, l:number}} hsl
+ * @returns {{r:number, g:number, b:number}}
+ */
+function hslToRgb({ h, s, l }) {
+  h /= 360;
+  const hue2rgb = (p, q, t) => {
+    if (t < 0) t += 1;
+    if (t > 1) t -= 1;
+    if (t < 1/6) return p + (q - p) * 6 * t;
+    if (t < 1/2) return q;
+    if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+    return p;
+  };
+  if (s === 0) {
+    const v = Math.round(l * 255);
+    return { r: v, g: v, b: v };
+  }
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+  const p = 2 * l - q;
+  return {
+    r: Math.round(hue2rgb(p, q, h + 1/3) * 255),
+    g: Math.round(hue2rgb(p, q, h) * 255),
+    b: Math.round(hue2rgb(p, q, h - 1/3) * 255),
+  };
+}
+
+/**
+ * Shift a hue value by `degrees`, wrapping at 360.
+ * @param {number} h - Hue in degrees (0–360)
+ * @param {number} degrees
+ * @returns {number}
+ */
+function shiftHue(h, degrees) {
+  return (h + degrees + 360) % 360;
+}
+
+/**
+ * Clamp a number between min and max.
+ * @param {number} v
+ * @param {number} min
+ * @param {number} max
+ * @returns {number}
+ */
+function clamp(v, min, max) {
+  return Math.max(min, Math.min(max, v));
+}
+
+/* ─────────────────────────────────────────────────────────────
+   IMAGE SAMPLING
+───────────────────────────────────────────────────────────── */
+
+/**
+ * Downsample an image to a cols×rows grid and return each cell's
+ * average RGB color.
+ * @param {HTMLImageElement} img - Fully loaded image element
+ * @param {number} cols - Number of horizontal cells
+ * @param {number} rows - Number of vertical cells
+ * @returns {{r:number, g:number, b:number}[][]} 2-D array [row][col]
+ */
+function downsampleImage(img, cols, rows) {
+  const canvas = document.getElementById('canvas');
+  canvas.width = cols;
+  canvas.height = rows;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(img, 0, 0, cols, rows);
+  const imageData = ctx.getImageData(0, 0, cols, rows).data;
+
+  const grid = [];
+  for (let row = 0; row < rows; row++) {
+    grid[row] = [];
+    for (let col = 0; col < cols; col++) {
+      const i = (row * cols + col) * 4;
+      grid[row][col] = { r: imageData[i], g: imageData[i+1], b: imageData[i+2] };
+    }
+  }
+  return grid;
+}
+
+/**
+ * Compute the arithmetic mean RGB of every cell in a 2-D grid.
+ * @param {{r:number, g:number, b:number}[][]} grid
+ * @returns {{r:number, g:number, b:number}}
+ */
+function averageGridColor(grid) {
+  let r = 0, g = 0, b = 0, count = 0;
+  for (const row of grid)
+    for (const cell of row) { r += cell.r; g += cell.g; b += cell.b; count++; }
+  return { r: r / count, g: g / count, b: b / count };
+}
+
+/**
+ * Flatten a 2-D color grid into a 1-D array of RGB objects.
+ * @param {{r:number, g:number, b:number}[][]} grid
+ * @returns {{r:number, g:number, b:number}[]}
+ */
+function flattenGrid(grid) {
+  return grid.flat();
+}
+
+/* ─────────────────────────────────────────────────────────────
+   K-MEANS COLOR CLUSTERING
+───────────────────────────────────────────────────────────── */
+
+/**
+ * Euclidean distance between two RGB colors in 3-D space.
+ * @param {{r:number, g:number, b:number}} a
+ * @param {{r:number, g:number, b:number}} b
+ * @returns {number}
+ */
+function colorDistance(a, b) {
+  return Math.sqrt((a.r-b.r)**2 + (a.g-b.g)**2 + (a.b-b.b)**2);
+}
+
+/**
+ * Run k-means clustering on an array of RGB colors to find `k` dominant colors.
+ * Uses forgy initialization (random distinct seeds) and runs up to `maxIter` iterations.
+ * @param {{r:number, g:number, b:number}[]} colors
+ * @param {number} k - Number of clusters
+ * @param {number} [maxIter=20]
+ * @returns {{r:number, g:number, b:number}[]} Array of k centroid colors
+ */
+function kMeansColors(colors, k, maxIter = 20) {
+  if (k >= colors.length) return colors.slice(0, k);
+
+  // Forgy init — pick k distinct random colors
+  const shuffled = [...colors].sort(() => Math.random() - 0.5);
+  let centroids = shuffled.slice(0, k).map(c => ({ ...c }));
+
+  for (let iter = 0; iter < maxIter; iter++) {
+    // Assign each color to nearest centroid
+    const buckets = Array.from({ length: k }, () => []);
+    for (const color of colors) {
+      let minDist = Infinity, nearest = 0;
+      for (let j = 0; j < k; j++) {
+        const d = colorDistance(color, centroids[j]);
+        if (d < minDist) { minDist = d; nearest = j; }
+      }
+      buckets[nearest].push(color);
+    }
+
+    // Recompute centroids
+    let converged = true;
+    for (let j = 0; j < k; j++) {
+      if (buckets[j].length === 0) continue;
+      const avg = averageOfColors(buckets[j]);
+      if (colorDistance(avg, centroids[j]) > 0.5) converged = false;
+      centroids[j] = avg;
+    }
+    if (converged) break;
+  }
+  return centroids;
+}
+
+/**
+ * Average an array of RGB colors.
+ * @param {{r:number, g:number, b:number}[]} colors
+ * @returns {{r:number, g:number, b:number}}
+ */
+function averageOfColors(colors) {
+  const sum = colors.reduce((acc, c) => ({ r: acc.r+c.r, g: acc.g+c.g, b: acc.b+c.b }), {r:0,g:0,b:0});
+  return { r: sum.r/colors.length, g: sum.g/colors.length, b: sum.b/colors.length };
+}
+
+/* ─────────────────────────────────────────────────────────────
+   HARMONY PALETTE GENERATORS
+   Each function receives a base HSL color and returns an array
+   of hex strings representing a harmonious palette.
+───────────────────────────────────────────────────────────── */
+
+/**
+ * Generate a complementary palette (base + opposite hue + tints/shades).
+ * @param {{h:number, s:number, l:number}} hsl
+ * @returns {string[]} Array of hex colors
+ */
+function complementaryPalette(hsl) {
+  const comp = { h: shiftHue(hsl.h, 180), s: hsl.s, l: hsl.l };
+  return [
+    rgbToHex(hslToRgb({ ...hsl, l: clamp(hsl.l + 0.25, 0, 0.95) })),
+    rgbToHex(hslToRgb(hsl)),
+    rgbToHex(hslToRgb({ ...hsl, l: clamp(hsl.l - 0.15, 0.05, 1) })),
+    rgbToHex(hslToRgb(comp)),
+    rgbToHex(hslToRgb({ ...comp, l: clamp(comp.l + 0.2, 0, 0.95) })),
+  ];
+}
+
+/**
+ * Generate an analogous palette (neighboring hues on the wheel).
+ * @param {{h:number, s:number, l:number}} hsl
+ * @returns {string[]}
+ */
+function analogousPalette(hsl) {
+  return [-60, -30, 0, 30, 60].map(deg =>
+    rgbToHex(hslToRgb({ h: shiftHue(hsl.h, deg), s: hsl.s, l: hsl.l }))
+  );
+}
+
+/**
+ * Generate a triadic palette (three hues 120° apart).
+ * @param {{h:number, s:number, l:number}} hsl
+ * @returns {string[]}
+ */
+function triadicPalette(hsl) {
+  const h2 = { h: shiftHue(hsl.h, 120), s: hsl.s, l: hsl.l };
+  const h3 = { h: shiftHue(hsl.h, 240), s: hsl.s, l: hsl.l };
+  return [
+    rgbToHex(hslToRgb({ ...hsl, l: clamp(hsl.l + 0.15, 0, 0.95) })),
+    rgbToHex(hslToRgb(hsl)),
+    rgbToHex(hslToRgb(h2)),
+    rgbToHex(hslToRgb(h3)),
+    rgbToHex(hslToRgb({ ...h3, l: clamp(h3.l - 0.15, 0.05, 1) })),
+  ];
+}
+
+/**
+ * Generate a split-complementary palette (base + two flanking the complement).
+ * @param {{h:number, s:number, l:number}} hsl
+ * @returns {string[]}
+ */
+function splitComplementaryPalette(hsl) {
+  return [150, 180, 0, -150, -180].map(deg =>
+    rgbToHex(hslToRgb({ h: shiftHue(hsl.h, deg), s: hsl.s, l: hsl.l }))
+  );
+}
+
+/**
+ * Generate a tetradic (square) palette (four hues 90° apart).
+ * @param {{h:number, s:number, l:number}} hsl
+ * @returns {string[]}
+ */
+function tetradicPalette(hsl) {
+  return [0, 90, 180, 270].map(deg =>
+    rgbToHex(hslToRgb({ h: shiftHue(hsl.h, deg), s: hsl.s, l: hsl.l }))
+  );
+}
+
+/**
+ * Generate a monochromatic palette (same hue, varying lightness & saturation).
+ * @param {{h:number, s:number, l:number}} hsl
+ * @returns {string[]}
+ */
+function monochromaticPalette(hsl) {
+  return [0.9, 0.7, 0.5, 0.3, 0.15].map(l =>
+    rgbToHex(hslToRgb({ h: hsl.h, s: clamp(hsl.s * (0.4 + l), 0, 1), l }))
+  );
+}
+
+/**
+ * Given a dominant RGB color, generate all harmony palettes as a map.
+ * @param {{r:number, g:number, b:number}} rgb
+ * @returns {Object.<string, string[]>} Map of palette name → array of hex strings
+ */
+function generateAllHarmonies(rgb) {
+  const hsl = rgbToHsl(rgb);
+  return {
+    'Complementary': complementaryPalette(hsl),
+    'Analogous': analogousPalette(hsl),
+    'Triadic': triadicPalette(hsl),
+    'Split-Comp': splitComplementaryPalette(hsl),
+    'Tetradic': tetradicPalette(hsl),
+    'Monochromatic': monochromaticPalette(hsl),
+  };
+}
+
+/* ─────────────────────────────────────────────────────────────
+   LUMINANCE & CONTRAST (for readable text-on-color checks)
+───────────────────────────────────────────────────────────── */
+
+/**
+ * Compute the relative luminance of an RGB color (WCAG formula).
+ * @param {{r:number, g:number, b:number}} rgb
+ * @returns {number} 0 (black) to 1 (white)
+ */
+function relativeLuminance({ r, g, b }) {
+  const ch = [r, g, b].map(v => {
+    v /= 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+}
+
+/**
+ * Decide whether to use black or white text on a given background color.
+ * @param {{r:number, g:number, b:number}} bgRgb
+ * @returns {'#000'|'#fff'}
+ */
+function contrastTextColor(bgRgb) {
+  return relativeLuminance(bgRgb) > 0.35 ? '#000' : '#fff';
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CLIPBOARD
+───────────────────────────────────────────────────────────── */
+
+/**
+ * Copy a string to the system clipboard and flash a toast notification.
+ * @param {string} text
+ */
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text).catch(() => {});
+  const toast = document.getElementById('copy-toast');
+  toast.textContent = `Copied ${text}`;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 1800);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   RENDER HELPERS
+───────────────────────────────────────────────────────────── */
+
+/**
+ * Render the downsampled pixel grid into #pixel-grid.
+ * @param {{r:number, g:number, b:number}[][]} grid
+ * @param {number} cols
+ */
+function renderPixelGrid(grid, cols) {
+  const container = document.getElementById('pixel-grid');
+  const cellSize = Math.min(200, Math.floor(320 / cols));
+  container.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
+  container.innerHTML = '';
+  for (const row of grid) {
+    for (const cell of row) {
+      const hex = rgbToHex(cell);
+      const div = document.createElement('div');
+      div.className = 'pixel-cell';
+      div.style.background = hex;
+      div.style.width = div.style.height = cellSize + 'px';
+      div.dataset.hex = hex;
+      div.addEventListener('click', () => copyToClipboard(hex));
+      container.appendChild(div);
+    }
+  }
+}
+
+/**
+ * Render the extracted dominant colors into #color-strip.
+ * @param {{r:number, g:number, b:number}[]} colors
+ */
+function renderExtractedColors(colors) {
+  const strip = document.getElementById('color-strip');
+  strip.innerHTML = '';
+  for (const color of colors) {
+    const hex = rgbToHex(color);
+    const chip = document.createElement('div');
+    chip.className = 'color-chip';
+    chip.innerHTML = `
+      <div class="swatch" style="background:${hex}"></div>
+      <span class="hex">${hex}</span>
+    `;
+    chip.addEventListener('click', () => copyToClipboard(hex));
+    strip.appendChild(chip);
+  }
+}
+
+/**
+ * Render a harmony palette as an expandable color bar + hex list.
+ * @param {string[]} hexColors
+ */
+function renderPaletteRow(hexColors) {
+  const row = document.getElementById('palette-row');
+  const hexList = document.getElementById('palette-hex');
+  row.innerHTML = '';
+  hexList.innerHTML = '';
+
+  for (const hex of hexColors) {
+    const rgb = hexToRgb(hex);
+    const swatch = document.createElement('div');
+    swatch.className = 'palette-swatch';
+    swatch.style.background = hex;
+    swatch.innerHTML = `<span class="label" style="color:${contrastTextColor(rgb)}">${hex}</span>`;
+    swatch.addEventListener('click', () => copyToClipboard(hex));
+    row.appendChild(swatch);
+
+    const badge = document.createElement('span');
+    badge.style.cssText = `background:${hex};color:${contrastTextColor(rgb)};padding:4px 10px;border-radius:4px;font-size:0.7rem;cursor:pointer;letter-spacing:0.05em;`;
+    badge.textContent = hex;
+    badge.addEventListener('click', () => copyToClipboard(hex));
+    hexList.appendChild(badge);
+  }
+}
+
+/**
+ * Build the harmony tab buttons and wire up click handlers.
+ * @param {Object.<string, string[]>} harmonies
+ * @param {string} [activeKey] - Name of the initially active tab
+ */
+function renderHarmonyTabs(harmonies, activeKey) {
+  const tabsEl = document.getElementById('harmony-tabs');
+  tabsEl.innerHTML = '';
+  const keys = Object.keys(harmonies);
+  const first = activeKey || keys[0];
+
+  for (const name of keys) {
+    const btn = document.createElement('button');
+    btn.className = 'tab' + (name === first ? ' active' : '');
+    btn.textContent = name;
+    btn.addEventListener('click', () => {
+      tabsEl.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      renderPaletteRow(harmonies[name]);
+    });
+    tabsEl.appendChild(btn);
+  }
+
+  renderPaletteRow(harmonies[first]);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   MAIN ANALYSIS PIPELINE
+───────────────────────────────────────────────────────────── */
+
+let loadedImage = null;
+
+/**
+ * Full pipeline: downsample → cluster → render grid, chips, harmonies.
+ */
+function analyzeImage() {
+  if (!loadedImage) return;
+
+  const gridSize  = parseInt(document.getElementById('grid-size').value, 10);
+  const colorCount = parseInt(document.getElementById('color-count').value, 10);
+
+  // 1. Downsample
+  const grid = downsampleImage(loadedImage, gridSize, gridSize);
+
+  // 2. Render pixel grid
+  renderPixelGrid(grid, gridSize);
+  const gridWrap = document.getElementById('pixel-grid-wrap');
+  gridWrap.classList.add('visible');
+
+  // 3. K-means cluster to find dominant colors
+  const allPixels = flattenGrid(grid);
+  const dominant = colorCount === 1
+    ? [averageGridColor(grid)]
+    : kMeansColors(allPixels, colorCount);
+
+  // 4. Render extracted colors
+  renderExtractedColors(dominant);
+  document.getElementById('extracted-wrap').style.display = 'block';
+
+  // 5. Generate harmonies from the first (most representative) color
+  const baseColor = dominant[0];
+  const harmonies = generateAllHarmonies(baseColor);
+  renderHarmonyTabs(harmonies);
+  document.getElementById('harmony-wrap').style.display = 'block';
+}
+
+/* ─────────────────────────────────────────────────────────────
+   EVENT WIRING
+───────────────────────────────────────────────────────────── */
+
+document.getElementById('file-input').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => {
+      loadedImage = img;
+      document.getElementById('preview-img').src = ev.target.result;
+      document.getElementById('analyze-btn').disabled = false;
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+const gridSlider = document.getElementById('grid-size');
+gridSlider.addEventListener('input', () => {
+  document.getElementById('grid-val').textContent = gridSlider.value;
+  document.getElementById('grid-val2').textContent = gridSlider.value;
+});
+
+document.getElementById('analyze-btn').addEventListener('click', analyzeImage);
+
+// Drag-and-drop
+const dz = document.getElementById('dropzone');
+dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragging'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('dragging'));
+dz.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dz.classList.remove('dragging');
+  const file = e.dataTransfer.files[0];
+  if (!file || !file.type.startsWith('image/')) return;
+  document.getElementById('file-input').files = e.dataTransfer.files;
+  document.getElementById('file-input').dispatchEvent(new Event('change'));
+});
+</script>
+</body>
+</html>
