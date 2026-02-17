@@ -15,7 +15,6 @@
     --text: #e8e8ec;
     --muted: #6b6b80;
     --accent: #c8f060;
-    --accent2: #60c8f0;
   }
 
   body {
@@ -30,22 +29,15 @@
     gap: 2rem;
   }
 
-  header {
-    text-align: center;
-    padding-top: 1rem;
-  }
-
+  header { text-align: center; padding-top: 1rem; }
   header h1 {
     font-family: 'Syne', sans-serif;
     font-weight: 800;
     font-size: clamp(2.2rem, 6vw, 4rem);
     letter-spacing: -0.03em;
-    color: var(--text);
     line-height: 1;
   }
-
   header h1 span { color: var(--accent); }
-
   header p {
     color: var(--muted);
     font-size: 0.78rem;
@@ -60,7 +52,7 @@
     border-radius: 12px;
     padding: 1.5rem 2rem;
     width: 100%;
-    max-width: 860px;
+    max-width: 900px;
   }
 
   .card-title {
@@ -73,15 +65,8 @@
     align-items: center;
     gap: 0.5rem;
   }
+  .card-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-  .card-title::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  /* Drop zone */
   .dropzone {
     border: 2px dashed var(--border);
     border-radius: 8px;
@@ -92,298 +77,271 @@
     position: relative;
     overflow: hidden;
   }
-
-  .dropzone:hover, .dropzone.dragging {
-    border-color: var(--accent);
-    background: rgba(200, 240, 96, 0.04);
-  }
-
-  .dropzone input[type="file"] {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
-    width: 100%;
-    height: 100%;
-  }
-
-  .dropzone .icon {
-    font-size: 2.5rem;
-    line-height: 1;
-    margin-bottom: 0.75rem;
-    filter: grayscale(1) brightness(0.5);
-  }
-
+  .dropzone:hover, .dropzone.dragging { border-color: var(--accent); background: rgba(200,240,96,.04); }
+  .dropzone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .dropzone .icon { font-size: 2.5rem; line-height: 1; margin-bottom: 0.75rem; filter: grayscale(1) brightness(0.5); }
   .dropzone p { color: var(--muted); font-size: 0.8rem; }
   .dropzone p strong { color: var(--accent); font-weight: 500; }
 
-  /* Controls */
   .controls {
     display: flex;
-    gap: 2rem;
+    gap: 1.5rem;
     flex-wrap: wrap;
     align-items: flex-end;
     margin-top: 1.5rem;
   }
-
-  .control-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    flex: 1;
-    min-width: 140px;
-  }
-
-  label {
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  label span {
-    color: var(--accent);
-    font-size: 0.8rem;
-  }
+  .control-group { display: flex; flex-direction: column; gap: 0.5rem; flex: 1; min-width: 120px; }
+  label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  label span { color: var(--accent); font-size: 0.8rem; }
 
   input[type="range"] {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    height: 3px;
-    background: var(--border);
-    border-radius: 99px;
-    outline: none;
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 3px;
+    background: var(--border); border-radius: 99px; outline: none;
   }
-
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 14px;
-    height: 14px;
+    width: 14px; height: 14px;
     border-radius: 50%;
     background: var(--accent);
     cursor: pointer;
     transition: transform 0.15s;
   }
-
   input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.3); }
 
   select {
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    background: var(--bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 6px;
     padding: 0.5rem 0.75rem;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.8rem;
-    outline: none;
-    cursor: pointer;
+    font-family: 'DM Mono', monospace; font-size: 0.8rem;
+    outline: none; cursor: pointer;
   }
-
   select:focus { border-color: var(--accent); }
 
   button {
-    background: var(--accent);
-    color: #111;
-    border: none;
-    border-radius: 6px;
+    background: var(--accent); color: #111;
+    border: none; border-radius: 6px;
     padding: 0.6rem 1.5rem;
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 0.85rem;
-    cursor: pointer;
-    letter-spacing: 0.05em;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem;
+    cursor: pointer; letter-spacing: 0.05em;
     transition: opacity 0.15s, transform 0.15s;
-    white-space: nowrap;
-    align-self: flex-end;
+    white-space: nowrap; align-self: flex-end;
   }
-
   button:hover { opacity: 0.85; transform: translateY(-1px); }
   button:active { transform: translateY(0); }
   button:disabled { opacity: 0.3; cursor: default; transform: none; }
 
-  /* Pixel grid */
-  #pixel-grid-wrap {
-    display: none;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
+  #pixel-grid-wrap { display: none; flex-direction: column; gap: 1rem; }
   #pixel-grid-wrap.visible { display: flex; }
-
-  .grid-and-image {
-    display: flex;
-    gap: 2rem;
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-
+  .grid-and-image { display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap; }
   .grid-section { flex: 1; min-width: 160px; }
   .grid-section p { font-size: 0.65rem; color: var(--muted); margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; }
-
-  #preview-img {
-    max-width: 100%;
-    max-height: 200px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    display: block;
-  }
-
-  #pixel-grid {
-    display: grid;
-    gap: 3px;
-  }
-
-  .pixel-cell {
-    aspect-ratio: 1;
-    border-radius: 3px;
-    position: relative;
-    cursor: default;
-    transition: transform 0.15s;
-  }
-
+  #preview-img { max-width: 100%; max-height: 200px; border-radius: 6px; border: 1px solid var(--border); display: block; }
+  #pixel-grid { display: grid; gap: 3px; }
+  .pixel-cell { aspect-ratio: 1; border-radius: 3px; position: relative; cursor: pointer; transition: transform 0.15s; }
   .pixel-cell:hover { transform: scale(1.15); z-index: 1; }
-
   .pixel-cell::after {
     content: attr(data-hex);
-    position: absolute;
-    bottom: calc(100% + 4px);
-    left: 50%;
-    transform: translateX(-50%);
-    background: #000;
-    color: #fff;
-    font-size: 0.55rem;
-    padding: 2px 5px;
-    border-radius: 3px;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.15s;
-    z-index: 10;
+    position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%);
+    background: #000; color: #fff; font-size: 0.55rem; padding: 2px 5px; border-radius: 3px;
+    white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s; z-index: 10;
   }
-
   .pixel-cell:hover::after { opacity: 1; }
 
-  /* Extracted colors */
-  .color-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-
-  .color-chip {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.4rem;
-    cursor: pointer;
-  }
-
-  .color-chip .swatch {
-    width: 48px;
-    height: 48px;
-    border-radius: 8px;
-    border: 1px solid rgba(255,255,255,0.06);
-    transition: transform 0.15s;
-  }
-
+  .color-strip { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .color-chip { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; cursor: pointer; }
+  .color-chip .swatch { width: 52px; height: 52px; border-radius: 10px; border: 2px solid transparent; transition: transform 0.15s; }
   .color-chip:hover .swatch { transform: scale(1.1); }
+  .color-chip .hex { font-size: 0.58rem; color: var(--muted); letter-spacing: 0.04em; }
+  .color-chip.active-seed .swatch { border-color: var(--accent); }
+  .color-chip.active-seed .hex { color: var(--accent); }
 
-  .color-chip .hex {
-    font-size: 0.6rem;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-  }
-
-  /* Palette harmony */
-  .harmony-tabs {
+  /* Harmony card */
+  .harmony-controls {
     display: flex;
-    gap: 0.4rem;
+    gap: 1.5rem;
     flex-wrap: wrap;
-    margin-bottom: 1.2rem;
+    align-items: flex-end;
+    padding: 1rem;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 1.4rem;
   }
 
-  .tab {
+  .strategy-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .strat-btn {
     background: transparent;
     color: var(--muted);
     border: 1px solid var(--border);
-    border-radius: 99px;
-    padding: 0.3rem 0.9rem;
+    border-radius: 8px;
+    padding: 0.4rem 0.85rem;
     font-family: 'DM Mono', monospace;
     font-size: 0.68rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     cursor: pointer;
     transition: all 0.15s;
-  }
-
-  .tab.active, .tab:hover {
-    background: var(--accent);
-    color: #111;
-    border-color: var(--accent);
-  }
-
-  .palette-row {
     display: flex;
-    gap: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    line-height: 1.3;
+    text-align: left;
+  }
+  .strat-btn .strat-name { font-weight: 500; color: var(--text); font-size: 0.72rem; }
+  .strat-btn .strat-desc { color: var(--muted); font-size: 0.58rem; }
+  .strat-btn:hover { border-color: rgba(200,240,96,.5); background: rgba(200,240,96,.05); }
+  .strat-btn.active { border-color: var(--accent); background: rgba(200,240,96,.1); }
+  .strat-btn.active .strat-name { color: var(--accent); }
+
+  .strat-blurb {
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    line-height: 1.7;
+    padding: 0.6rem 0.9rem;
+    border-left: 2px solid var(--border);
+  }
+
+  .palette-bar {
+    display: flex;
     border-radius: 10px;
     overflow: hidden;
-    height: 80px;
+    height: 88px;
     margin-bottom: 1rem;
   }
-
   .palette-swatch {
     flex: 1;
     position: relative;
-    transition: flex 0.3s ease;
+    transition: flex 0.35s cubic-bezier(.22,.68,0,1.2);
     cursor: pointer;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    padding-bottom: 6px;
+    padding-bottom: 7px;
   }
-
-  .palette-swatch:hover { flex: 2; }
-
-  .palette-swatch .label {
-    font-size: 0.55rem;
-    letter-spacing: 0.05em;
-    opacity: 0;
-    transition: opacity 0.2s;
-    mix-blend-mode: difference;
-    color: white;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  .palette-swatch:hover { flex: 2.4; }
+  .palette-swatch .sw-label {
+    font-size: 0.58rem; letter-spacing: 0.04em;
+    opacity: 0; transition: opacity 0.2s;
+    text-shadow: 0 1px 4px rgba(0,0,0,.9);
+    user-select: none;
+    font-family: 'DM Mono', monospace;
   }
+  .palette-swatch:hover .sw-label { opacity: 1; }
 
-  .palette-swatch:hover .label { opacity: 1; }
+  .hex-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .hex-badge {
+    padding: 4px 10px; border-radius: 5px;
+    font-size: 0.68rem; cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: transform 0.12s;
+    font-family: 'DM Mono', monospace;
+  }
+  .hex-badge:hover { transform: translateY(-1px); }
 
   #copy-toast {
-    position: fixed;
-    bottom: 2rem;
-    left: 50%;
+    position: fixed; bottom: 2rem; left: 50%;
     transform: translateX(-50%) translateY(20px);
-    background: var(--accent);
-    color: #111;
-    padding: 0.5rem 1.2rem;
-    border-radius: 99px;
+    background: var(--accent); color: #111;
+    padding: 0.5rem 1.2rem; border-radius: 99px;
     font-size: 0.75rem;
-    font-family: 'DM Mono', monospace;
-    pointer-events: none;
-    opacity: 0;
-    transition: all 0.25s;
-    z-index: 999;
+    pointer-events: none; opacity: 0;
+    transition: all 0.25s; z-index: 999;
   }
-
-  #copy-toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
+  #copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   canvas { display: none; }
+
+  /* ── Info tooltips ── */
+  .info-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--muted);
+    color: var(--muted);
+    font-size: 0.55rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-style: italic;
+    cursor: pointer;
+    flex-shrink: 0;
+    line-height: 1;
+    background: transparent;
+    transition: border-color 0.15s, color 0.15s;
+    padding: 0;
+    margin-left: 4px;
+    vertical-align: middle;
+    position: relative;
+  }
+  .info-btn:hover { border-color: var(--accent); color: var(--accent); transform: none; opacity: 1; background: transparent; }
+
+  .tooltip-box {
+    position: fixed;
+    z-index: 9999;
+    max-width: 280px;
+    background: #111318;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.68rem;
+    line-height: 1.65;
+    color: var(--text);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    box-shadow: 0 8px 32px rgba(0,0,0,.5);
+  }
+  .tooltip-box.visible { opacity: 1; }
+  .tooltip-box strong { color: var(--accent); display: block; margin-bottom: 0.3rem; font-size: 0.7rem; }
+
+  /* label rows that contain an info btn */
+  .label-row { display: flex; align-items: center; gap: 0; }
+
+  /* ── Multi-seed chips ── */
+  .color-chip.seed-selected .swatch {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(200,240,96,.25);
+  }
+  .color-chip.seed-selected .hex { color: var(--accent); }
+  .color-chip .seed-badge {
+    position: absolute;
+    top: -5px; right: -5px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #111;
+    font-size: 0.55rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+  }
+  .color-chip { position: relative; }
+
+  .seed-hint {
+    font-size: 0.62rem;
+    color: var(--muted);
+    margin-top: 0.9rem;
+    line-height: 1.5;
+    padding: 0.5rem 0.7rem;
+    background: rgba(255,255,255,.03);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .seed-hint b { color: var(--text); font-weight: 500; }
 
   @media (max-width: 560px) {
     body { padding: 1rem; }
     .card { padding: 1.2rem; }
-    .grid-and-image { gap: 1rem; }
   }
 </style>
 </head>
@@ -394,24 +352,25 @@
   <p>Extract · Analyze · Harmonize</p>
 </header>
 
-<!-- Upload -->
 <div class="card">
   <div class="card-title">01 — Image Input</div>
-
   <div class="dropzone" id="dropzone">
     <input type="file" id="file-input" accept="image/*" />
     <div class="icon">🖼</div>
     <p><strong>Click or drag</strong> an image here</p>
     <p>PNG, JPG, GIF, WebP…</p>
   </div>
-
   <div class="controls">
     <div class="control-group">
-      <label>Grid size — <span id="grid-val">4</span> × <span id="grid-val2">4</span></label>
+      <label class="label-row">Grid size — <span id="grid-val">4</span> × <span id="grid-val2">4</span>
+        <button class="info-btn" data-tip="grid-size">i</button>
+      </label>
       <input type="range" id="grid-size" min="2" max="16" step="1" value="4" />
     </div>
     <div class="control-group">
-      <label>Color clusters to keep</label>
+      <label class="label-row">Color clusters to keep
+        <button class="info-btn" data-tip="color-count">i</button>
+      </label>
       <select id="color-count">
         <option value="1">1 — single avg</option>
         <option value="3" selected>3 — trio</option>
@@ -423,7 +382,6 @@
   </div>
 </div>
 
-<!-- Pixel grid preview -->
 <div class="card" id="pixel-grid-wrap">
   <div class="card-title">02 — Pixel Sampling</div>
   <div class="grid-and-image">
@@ -438,529 +396,806 @@
   </div>
 </div>
 
-<!-- Extracted colors -->
 <div class="card" id="extracted-wrap" style="display:none">
-  <div class="card-title">03 — Extracted Colors</div>
+  <div class="card-title">03 — Extracted Colors
+    <button class="info-btn" data-tip="extracted-colors" style="margin-left:6px">i</button>
+  </div>
   <div class="color-strip" id="color-strip"></div>
+  <div class="seed-hint" id="seed-hint" style="display:none"></div>
 </div>
 
-<!-- Harmony palettes -->
 <div class="card" id="harmony-wrap" style="display:none">
-  <div class="card-title">04 — Generated Harmonies</div>
-  <div class="harmony-tabs" id="harmony-tabs"></div>
-  <div class="palette-row" id="palette-row"></div>
-  <div id="palette-hex" style="display:flex;gap:1rem;flex-wrap:wrap;"></div>
+  <div class="card-title">04 — Generated Palettes</div>
+  <div class="strategy-grid" id="strategy-grid"></div>
+  <div class="harmony-controls">
+    <div class="control-group">
+      <label class="label-row">Swatches — <span id="sw-count-val">5</span>
+        <button class="info-btn" data-tip="swatches">i</button>
+      </label>
+      <input type="range" id="sw-count" min="3" max="10" step="1" value="5" />
+    </div>
+    <div class="control-group">
+      <label class="label-row">Chroma mood
+        <button class="info-btn" data-tip="chroma-mood">i</button>
+      </label>
+      <select id="chroma-mode">
+        <option value="source">Source (from image)</option>
+        <option value="muted">Muted — desaturated</option>
+        <option value="vivid">Vivid — pushed</option>
+        <option value="pastel">Pastel — soft &amp; airy</option>
+        <option value="deep">Deep — dark &amp; rich</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label class="label-row">Lightness lock
+        <button class="info-btn" data-tip="lightness-lock">i</button>
+      </label>
+      <select id="lightness-lock">
+        <option value="source">Source (from image)</option>
+        <option value="light">Light (UI backgrounds)</option>
+        <option value="mid">Mid (icons / accents)</option>
+        <option value="dark">Dark (bold type)</option>
+      </select>
+    </div>
+  </div>
+  <p class="strat-blurb" id="strat-blurb"></p>
+  <div class="palette-bar" id="palette-bar"></div>
+  <div class="hex-badges" id="hex-badges"></div>
 </div>
 
 <canvas id="canvas"></canvas>
 <div id="copy-toast">Copied!</div>
 
 <script>
-/* ─────────────────────────────────────────────────────────────
-   COLOR MATH UTILITIES
-───────────────────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════
+   UTILITIES
+═══════════════════════════════════════════════════════════ */
 
 /**
- * Convert an RGB color object to a CSS hex string.
- * @param {{r:number, g:number, b:number}} rgb
- * @returns {string} e.g. "#a3f091"
+ * Clamp v to [lo, hi].
+ * @param {number} v @param {number} lo @param {number} hi
+ * @returns {number}
+ */
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+/**
+ * Wrap a hue angle into [0, 360).
+ * @param {number} h @returns {number}
+ */
+const wrapHue = h => ((h % 360) + 360) % 360;
+
+/**
+ * Convert RGB object to CSS hex string.
+ * @param {{r:number,g:number,b:number}} rgb @returns {string}
  */
 function rgbToHex({ r, g, b }) {
-  return '#' + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+  return '#' + [r, g, b].map(v => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('');
 }
 
 /**
  * Parse a CSS hex string into an RGB object.
- * @param {string} hex
- * @returns {{r:number, g:number, b:number}}
+ * @param {string} hex @returns {{r:number,g:number,b:number}}
  */
 function hexToRgb(hex) {
-  const n = parseInt(hex.replace('#', ''), 16);
-  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+  const n = parseInt(hex.replace('#',''), 16);
+  return { r: (n>>16)&255, g: (n>>8)&255, b: n&255 };
 }
 
-/**
- * Convert RGB (0–255) to HSL (h: 0–360, s: 0–1, l: 0–1).
- * @param {{r:number, g:number, b:number}} rgb
- * @returns {{h:number, s:number, l:number}}
- */
-function rgbToHsl({ r, g, b }) {
-  r /= 255; g /= 255; b /= 255;
-  const max = Math.max(r, g, b), min = Math.min(r, g, b);
-  let h, s;
-  const l = (max + min) / 2;
-  if (max === min) {
-    h = s = 0;
-  } else {
-    const d = max - min;
-    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-    switch (max) {
-      case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
-      case g: h = ((b - r) / d + 2) / 6; break;
-      case b: h = ((r - g) / d + 4) / 6; break;
-    }
-    h *= 360;
-  }
-  return { h, s, l };
-}
+/* ═══════════════════════════════════════════════════════════
+   OKLCH COLOR SPACE
+   
+   Why not HSL? HSL lightness is not perceptually uniform —
+   yellow at L=50% looks far brighter than blue at L=50%.
+   OKLCH (Oklab polar form) fixes this: equal numeric changes
+   equal perceived changes, so hue rotations genuinely look
+   like the same color shifted, not random different colors.
+   
+   Pipeline: RGB → linear sRGB → OKLab cartesian → OKLCH polar
+═══════════════════════════════════════════════════════════ */
 
 /**
- * Convert HSL (h: 0–360, s: 0–1, l: 0–1) back to RGB (0–255).
- * @param {{h:number, s:number, l:number}} hsl
- * @returns {{r:number, g:number, b:number}}
+ * Linearize one sRGB channel (undo gamma), input/output 0–1.
+ * @param {number} c @returns {number}
  */
-function hslToRgb({ h, s, l }) {
-  h /= 360;
-  const hue2rgb = (p, q, t) => {
-    if (t < 0) t += 1;
-    if (t > 1) t -= 1;
-    if (t < 1/6) return p + (q - p) * 6 * t;
-    if (t < 1/2) return q;
-    if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
-    return p;
-  };
-  if (s === 0) {
-    const v = Math.round(l * 255);
-    return { r: v, g: v, b: v };
-  }
-  const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-  const p = 2 * l - q;
+const linearize = c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+
+/**
+ * Apply sRGB gamma encoding to one linear channel, input/output 0–1.
+ * @param {number} c @returns {number}
+ */
+const gammaEncode = c => {
+  c = clamp(c, 0, 1);
+  return c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1/2.4) - 0.055;
+};
+
+/**
+ * Convert RGB (0–255) to OKLab { L:0–1, a:±0.5, b:±0.5 }.
+ * Matrix coefficients from Björn Ottosson's 2020 derivation.
+ * @param {{r:number,g:number,b:number}} rgb @returns {{L:number,a:number,b:number}}
+ */
+function rgbToOklab({ r, g, b }) {
+  const lr = linearize(r/255), lg = linearize(g/255), lb = linearize(b/255);
+  const l = Math.cbrt(0.4122214708*lr + 0.5363325363*lg + 0.0514459929*lb);
+  const m = Math.cbrt(0.2119034982*lr + 0.6806995451*lg + 0.1073969566*lb);
+  const s = Math.cbrt(0.0883024619*lr + 0.2817188376*lg + 0.6299787005*lb);
   return {
-    r: Math.round(hue2rgb(p, q, h + 1/3) * 255),
-    g: Math.round(hue2rgb(p, q, h) * 255),
-    b: Math.round(hue2rgb(p, q, h - 1/3) * 255),
+    L:  0.2104542553*l + 0.7936177850*m - 0.0040720468*s,
+    a:  1.9779984951*l - 2.4285922050*m + 0.4505937099*s,
+    b:  0.0259040371*l + 0.7827717662*m - 0.8086757660*s,
   };
 }
 
 /**
- * Shift a hue value by `degrees`, wrapping at 360.
- * @param {number} h - Hue in degrees (0–360)
- * @param {number} degrees
- * @returns {number}
+ * Convert OKLab { L, a, b } back to RGB (0–255).
+ * @param {{L:number,a:number,b:number}} lab @returns {{r:number,g:number,b:number}}
  */
-function shiftHue(h, degrees) {
-  return (h + degrees + 360) % 360;
+function oklabToRgb({ L, a, b }) {
+  const l_ = L + 0.3963377774*a + 0.2158037573*b;
+  const m_ = L - 0.1055613458*a - 0.0638541728*b;
+  const s_ = L - 0.0894841775*a - 1.2914855480*b;
+  const l = l_**3, m = m_**3, s = s_**3;
+  return {
+    r: Math.round(clamp(gammaEncode( 4.0767416621*l - 3.3077115913*m + 0.2309699292*s), 0,1)*255),
+    g: Math.round(clamp(gammaEncode(-1.2684380046*l + 2.6097574011*m - 0.3413193965*s), 0,1)*255),
+    b: Math.round(clamp(gammaEncode(-0.0041960863*l - 0.7034186147*m + 1.7076147010*s), 0,1)*255),
+  };
 }
 
 /**
- * Clamp a number between min and max.
- * @param {number} v
- * @param {number} min
- * @param {number} max
- * @returns {number}
+ * Convert RGB to OKLCH { L:0–1, C:0–0.4, h:0–360 }.
+ * L=perceptual lightness, C=chroma (colorfulness), h=hue angle.
+ * @param {{r:number,g:number,b:number}} rgb @returns {{L:number,C:number,h:number}}
  */
-function clamp(v, min, max) {
-  return Math.max(min, Math.min(max, v));
+function rgbToOklch(rgb) {
+  const { L, a, b } = rgbToOklab(rgb);
+  return { L, C: Math.sqrt(a*a + b*b), h: wrapHue(Math.atan2(b, a) * 180/Math.PI) };
 }
 
-/* ─────────────────────────────────────────────────────────────
-   IMAGE SAMPLING
-───────────────────────────────────────────────────────────── */
+/**
+ * Convert OKLCH { L, C, h } back to RGB (0–255).
+ * @param {{L:number,C:number,h:number}} lch @returns {{r:number,g:number,b:number}}
+ */
+function oklchToRgb({ L, C, h }) {
+  const rad = h * Math.PI/180;
+  return oklabToRgb({ L, a: C*Math.cos(rad), b: C*Math.sin(rad) });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CHROMA & LIGHTNESS MODIFIERS
+═══════════════════════════════════════════════════════════ */
 
 /**
- * Downsample an image to a cols×rows grid and return each cell's
- * average RGB color.
- * @param {HTMLImageElement} img - Fully loaded image element
- * @param {number} cols - Number of horizontal cells
- * @param {number} rows - Number of vertical cells
- * @returns {{r:number, g:number, b:number}[][]} 2-D array [row][col]
+ * Apply a chroma mood preset to an OKLCH color.
+ * 'source' = unchanged | 'muted' | 'vivid' | 'pastel' | 'deep'
+ * @param {{L:number,C:number,h:number}} lch
+ * @param {string} mode
+ * @returns {{L:number,C:number,h:number}}
+ */
+function applyChromaMode(lch, mode) {
+  let { L, C, h } = lch;
+  switch (mode) {
+    case 'muted':  C = C * 0.4; break;
+    case 'vivid':  C = clamp(C * 1.7 + 0.04, 0, 0.38); break;
+    case 'pastel': C = clamp(C * 0.5, 0, 0.13); L = clamp(L * 0.5 + 0.47, 0.62, 0.94); break;
+    case 'deep':   C = clamp(C * 1.2 + 0.02, 0, 0.34); L = clamp(L * 0.4, 0.1, 0.4); break;
+  }
+  return { L, C, h };
+}
+
+/**
+ * Apply a lightness lock preset, overriding the L channel.
+ * 'source' = unchanged | 'light' | 'mid' | 'dark'
+ * @param {{L:number,C:number,h:number}} lch
+ * @param {string} mode
+ * @returns {{L:number,C:number,h:number}}
+ */
+function applyLightnessLock(lch, mode) {
+  let { L, C, h } = lch;
+  switch (mode) {
+    case 'light': L = clamp(L*0.2 + 0.74, 0.74, 0.95); break;
+    case 'mid':   L = clamp(L*0.25 + 0.44, 0.42, 0.64); break;
+    case 'dark':  L = clamp(L*0.25 + 0.13, 0.1, 0.36); break;
+  }
+  return { L, C, h };
+}
+
+/**
+ * Core adjustment step: take an RGB seed, override specific LCH channels,
+ * apply chroma + lightness presets, and return a hex string.
+ * All palette generators call this as their final step.
+ *
+ * @param {{r:number,g:number,b:number}} seedRgb - Original seed (used for initial LCH)
+ * @param {string} chromaMode
+ * @param {string} lightnessLock
+ * @param {Partial<{L:number,C:number,h:number}>} overrides - Override any LCH channels before presets
+ * @returns {string} hex
+ */
+function toHex(seedRgb, chromaMode, lightnessLock, overrides = {}) {
+  let lch = { ...rgbToOklch(seedRgb), ...overrides };
+  lch = applyChromaMode(lch, chromaMode);
+  lch = applyLightnessLock(lch, lightnessLock);
+  return rgbToHex(oklchToRgb(lch));
+}
+
+/* ═══════════════════════════════════════════════════════════
+   IMAGE SAMPLING & K-MEANS
+═══════════════════════════════════════════════════════════ */
+
+/**
+ * Downsample an image onto the hidden canvas and return each cell's color.
+ * @param {HTMLImageElement} img
+ * @param {number} cols @param {number} rows
+ * @returns {{r:number,g:number,b:number}[][]} [row][col]
+ */
+/**
+ * Minimum alpha (0–255) for a pixel to count as opaque.
+ * Pixels below this are excluded from all color calculations.
+ */
+const ALPHA_THRESHOLD = 32;
+
+/**
+ * Downsample an image onto the hidden canvas and return each cell's color.
+ * Transparent cells (alpha < ALPHA_THRESHOLD) are returned as null and
+ * excluded from averaging and k-means clustering.
+ * @param {HTMLImageElement} img
+ * @param {number} cols @param {number} rows
+ * @returns {({r:number,g:number,b:number}|null)[][]} [row][col], null = transparent
  */
 function downsampleImage(img, cols, rows) {
   const canvas = document.getElementById('canvas');
-  canvas.width = cols;
-  canvas.height = rows;
+  canvas.width = cols; canvas.height = rows;
   const ctx = canvas.getContext('2d');
+  // Clear to transparent first so PNG transparency isn't composited onto black
+  ctx.clearRect(0, 0, cols, rows);
   ctx.drawImage(img, 0, 0, cols, rows);
-  const imageData = ctx.getImageData(0, 0, cols, rows).data;
-
-  const grid = [];
-  for (let row = 0; row < rows; row++) {
-    grid[row] = [];
-    for (let col = 0; col < cols; col++) {
-      const i = (row * cols + col) * 4;
-      grid[row][col] = { r: imageData[i], g: imageData[i+1], b: imageData[i+2] };
-    }
-  }
-  return grid;
+  const data = ctx.getImageData(0, 0, cols, rows).data;
+  return Array.from({length: rows}, (_, row) =>
+    Array.from({length: cols}, (_, col) => {
+      const i = (row*cols + col)*4;
+      if (data[i+3] < ALPHA_THRESHOLD) return null;  // transparent — skip
+      return { r: data[i], g: data[i+1], b: data[i+2] };
+    })
+  );
 }
 
 /**
- * Compute the arithmetic mean RGB of every cell in a 2-D grid.
- * @param {{r:number, g:number, b:number}[][]} grid
- * @returns {{r:number, g:number, b:number}}
+ * Arithmetic mean RGB of all cells in a 2-D grid.
+ * @param {{r:number,g:number,b:number}[][]} grid @returns {{r:number,g:number,b:number}}
  */
 function averageGridColor(grid) {
-  let r = 0, g = 0, b = 0, count = 0;
-  for (const row of grid)
-    for (const cell of row) { r += cell.r; g += cell.g; b += cell.b; count++; }
-  return { r: r / count, g: g / count, b: b / count };
+  let r=0, g=0, b=0, n=0;
+  for (const row of grid) for (const c of row) {
+    if (!c) continue; // skip transparent
+    r+=c.r; g+=c.g; b+=c.b; n++;
+  }
+  if (n === 0) return { r:128, g:128, b:128 };
+  return { r:r/n, g:g/n, b:b/n };
 }
 
 /**
- * Flatten a 2-D color grid into a 1-D array of RGB objects.
- * @param {{r:number, g:number, b:number}[][]} grid
- * @returns {{r:number, g:number, b:number}[]}
- */
-function flattenGrid(grid) {
-  return grid.flat();
-}
-
-/* ─────────────────────────────────────────────────────────────
-   K-MEANS COLOR CLUSTERING
-───────────────────────────────────────────────────────────── */
-
-/**
- * Euclidean distance between two RGB colors in 3-D space.
- * @param {{r:number, g:number, b:number}} a
- * @param {{r:number, g:number, b:number}} b
+ * Euclidean distance between two RGB colors.
+ * @param {{r:number,g:number,b:number}} a @param {{r:number,g:number,b:number}} b
  * @returns {number}
  */
-function colorDistance(a, b) {
-  return Math.sqrt((a.r-b.r)**2 + (a.g-b.g)**2 + (a.b-b.b)**2);
-}
+const colorDist = (a, b) => Math.sqrt((a.r-b.r)**2 + (a.g-b.g)**2 + (a.b-b.b)**2);
 
 /**
- * Run k-means clustering on an array of RGB colors to find `k` dominant colors.
- * Uses forgy initialization (random distinct seeds) and runs up to `maxIter` iterations.
- * @param {{r:number, g:number, b:number}[]} colors
- * @param {number} k - Number of clusters
- * @param {number} [maxIter=20]
- * @returns {{r:number, g:number, b:number}[]} Array of k centroid colors
+ * K-means clustering to find k dominant colors. Forgy init, up to maxIter iterations.
+ * @param {{r:number,g:number,b:number}[]} colors @param {number} k @param {number} [maxIter=20]
+ * @returns {{r:number,g:number,b:number}[]}
  */
 function kMeansColors(colors, k, maxIter = 20) {
   if (k >= colors.length) return colors.slice(0, k);
-
-  // Forgy init — pick k distinct random colors
-  const shuffled = [...colors].sort(() => Math.random() - 0.5);
-  let centroids = shuffled.slice(0, k).map(c => ({ ...c }));
-
+  let centroids = [...colors].sort(() => Math.random()-0.5).slice(0, k).map(c => ({...c}));
   for (let iter = 0; iter < maxIter; iter++) {
-    // Assign each color to nearest centroid
-    const buckets = Array.from({ length: k }, () => []);
-    for (const color of colors) {
-      let minDist = Infinity, nearest = 0;
-      for (let j = 0; j < k; j++) {
-        const d = colorDistance(color, centroids[j]);
-        if (d < minDist) { minDist = d; nearest = j; }
-      }
-      buckets[nearest].push(color);
+    const buckets = Array.from({length: k}, () => []);
+    for (const col of colors) {
+      let best=0, bestD=Infinity;
+      centroids.forEach((c,j) => { const d=colorDist(col,c); if(d<bestD){bestD=d;best=j;} });
+      buckets[best].push(col);
     }
-
-    // Recompute centroids
     let converged = true;
-    for (let j = 0; j < k; j++) {
-      if (buckets[j].length === 0) continue;
-      const avg = averageOfColors(buckets[j]);
-      if (colorDistance(avg, centroids[j]) > 0.5) converged = false;
-      centroids[j] = avg;
-    }
+    centroids = centroids.map((c, j) => {
+      if (!buckets[j].length) return c;
+      const s = buckets[j].reduce((a,x)=>({r:a.r+x.r,g:a.g+x.g,b:a.b+x.b}),{r:0,g:0,b:0});
+      const next = { r:s.r/buckets[j].length, g:s.g/buckets[j].length, b:s.b/buckets[j].length };
+      if (colorDist(next,c) > 0.5) converged = false;
+      return next;
+    });
     if (converged) break;
   }
   return centroids;
 }
 
-/**
- * Average an array of RGB colors.
- * @param {{r:number, g:number, b:number}[]} colors
- * @returns {{r:number, g:number, b:number}}
- */
-function averageOfColors(colors) {
-  const sum = colors.reduce((acc, c) => ({ r: acc.r+c.r, g: acc.g+c.g, b: acc.b+c.b }), {r:0,g:0,b:0});
-  return { r: sum.r/colors.length, g: sum.g/colors.length, b: sum.b/colors.length };
-}
-
-/* ─────────────────────────────────────────────────────────────
-   HARMONY PALETTE GENERATORS
-   Each function receives a base HSL color and returns an array
-   of hex strings representing a harmonious palette.
-───────────────────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════
+   PALETTE GENERATION STRATEGIES
+   
+   Every strategy: (seed, count, chromaMode, lightnessLock) => string[]
+   All operate in OKLCH so hue rotations are perceptually uniform.
+═══════════════════════════════════════════════════════════ */
 
 /**
- * Generate a complementary palette (base + opposite hue + tints/shades).
- * @param {{h:number, s:number, l:number}} hsl
- * @returns {string[]} Array of hex colors
+ * Perceptual Complement — seed + its 180° OKLCH opposite, with tonal steps.
+ * Both poles look equally bright because we're in OKLCH, not HSL.
  */
-function complementaryPalette(hsl) {
-  const comp = { h: shiftHue(hsl.h, 180), s: hsl.s, l: hsl.l };
-  return [
-    rgbToHex(hslToRgb({ ...hsl, l: clamp(hsl.l + 0.25, 0, 0.95) })),
-    rgbToHex(hslToRgb(hsl)),
-    rgbToHex(hslToRgb({ ...hsl, l: clamp(hsl.l - 0.15, 0.05, 1) })),
-    rgbToHex(hslToRgb(comp)),
-    rgbToHex(hslToRgb({ ...comp, l: clamp(comp.l + 0.2, 0, 0.95) })),
-  ];
-}
-
-/**
- * Generate an analogous palette (neighboring hues on the wheel).
- * @param {{h:number, s:number, l:number}} hsl
- * @returns {string[]}
- */
-function analogousPalette(hsl) {
-  return [-60, -30, 0, 30, 60].map(deg =>
-    rgbToHex(hslToRgb({ h: shiftHue(hsl.h, deg), s: hsl.s, l: hsl.l }))
-  );
-}
-
-/**
- * Generate a triadic palette (three hues 120° apart).
- * @param {{h:number, s:number, l:number}} hsl
- * @returns {string[]}
- */
-function triadicPalette(hsl) {
-  const h2 = { h: shiftHue(hsl.h, 120), s: hsl.s, l: hsl.l };
-  const h3 = { h: shiftHue(hsl.h, 240), s: hsl.s, l: hsl.l };
-  return [
-    rgbToHex(hslToRgb({ ...hsl, l: clamp(hsl.l + 0.15, 0, 0.95) })),
-    rgbToHex(hslToRgb(hsl)),
-    rgbToHex(hslToRgb(h2)),
-    rgbToHex(hslToRgb(h3)),
-    rgbToHex(hslToRgb({ ...h3, l: clamp(h3.l - 0.15, 0.05, 1) })),
-  ];
-}
-
-/**
- * Generate a split-complementary palette (base + two flanking the complement).
- * @param {{h:number, s:number, l:number}} hsl
- * @returns {string[]}
- */
-function splitComplementaryPalette(hsl) {
-  return [150, 180, 0, -150, -180].map(deg =>
-    rgbToHex(hslToRgb({ h: shiftHue(hsl.h, deg), s: hsl.s, l: hsl.l }))
-  );
-}
-
-/**
- * Generate a tetradic (square) palette (four hues 90° apart).
- * @param {{h:number, s:number, l:number}} hsl
- * @returns {string[]}
- */
-function tetradicPalette(hsl) {
-  return [0, 90, 180, 270].map(deg =>
-    rgbToHex(hslToRgb({ h: shiftHue(hsl.h, deg), s: hsl.s, l: hsl.l }))
-  );
-}
-
-/**
- * Generate a monochromatic palette (same hue, varying lightness & saturation).
- * @param {{h:number, s:number, l:number}} hsl
- * @returns {string[]}
- */
-function monochromaticPalette(hsl) {
-  return [0.9, 0.7, 0.5, 0.3, 0.15].map(l =>
-    rgbToHex(hslToRgb({ h: hsl.h, s: clamp(hsl.s * (0.4 + l), 0, 1), l }))
-  );
-}
-
-/**
- * Given a dominant RGB color, generate all harmony palettes as a map.
- * @param {{r:number, g:number, b:number}} rgb
- * @returns {Object.<string, string[]>} Map of palette name → array of hex strings
- */
-function generateAllHarmonies(rgb) {
-  const hsl = rgbToHsl(rgb);
-  return {
-    'Complementary': complementaryPalette(hsl),
-    'Analogous': analogousPalette(hsl),
-    'Triadic': triadicPalette(hsl),
-    'Split-Comp': splitComplementaryPalette(hsl),
-    'Tetradic': tetradicPalette(hsl),
-    'Monochromatic': monochromaticPalette(hsl),
-  };
-}
-
-/* ─────────────────────────────────────────────────────────────
-   LUMINANCE & CONTRAST (for readable text-on-color checks)
-───────────────────────────────────────────────────────────── */
-
-/**
- * Compute the relative luminance of an RGB color (WCAG formula).
- * @param {{r:number, g:number, b:number}} rgb
- * @returns {number} 0 (black) to 1 (white)
- */
-function relativeLuminance({ r, g, b }) {
-  const ch = [r, g, b].map(v => {
-    v /= 255;
-    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+function strategyComplement(seed, count, chromaMode, lock) {
+  const base = rgbToOklch(seed);
+  const poles = [base, { ...base, h: wrapHue(base.h + 180) }];
+  return Array.from({length: count}, (_, i) => {
+    const pole = poles[i % 2];
+    const step = Math.floor(i / 2) - Math.floor((count/2 - 1) / 2);
+    return toHex(seed, chromaMode, lock, { ...pole, L: clamp(pole.L + step*0.14, 0.08, 0.93) });
   });
-  return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
 }
 
 /**
- * Decide whether to use black or white text on a given background color.
- * @param {{r:number, g:number, b:number}} bgRgb
- * @returns {'#000'|'#fff'}
+ * Perceptual Analogous — neighboring hues ±N° in OKLCH.
+ * Step width shrinks as you add more swatches to stay "analogous".
  */
-function contrastTextColor(bgRgb) {
-  return relativeLuminance(bgRgb) > 0.35 ? '#000' : '#fff';
+function strategyAnalogous(seed, count, chromaMode, lock) {
+  const base = rgbToOklch(seed);
+  const spread = Math.min(50, 120 / count);
+  return Array.from({length: count}, (_, i) => {
+    const offset = (i - Math.floor(count/2)) * spread;
+    return toHex(seed, chromaMode, lock, { ...base, h: wrapHue(base.h + offset) });
+  });
 }
 
-/* ─────────────────────────────────────────────────────────────
-   CLIPBOARD
-───────────────────────────────────────────────────────────── */
+/**
+ * N-adic — evenly distributes `count` hues around the OKLCH wheel (360/n steps).
+ * At 3 = triadic, at 4 = tetradic/square, at 6 = hexadic, etc.
+ */
+function strategyEvenHues(seed, count, chromaMode, lock) {
+  const base = rgbToOklch(seed);
+  return Array.from({length: count}, (_, i) =>
+    toHex(seed, chromaMode, lock, { ...base, h: wrapHue(base.h + i * (360/count)) })
+  );
+}
 
 /**
- * Copy a string to the system clipboard and flash a toast notification.
+ * Golden Angle — advances hue by ≈137.508° (the golden angle) each step.
+ * Irrational relative to 360°, so colors never cluster.
+ * Same geometry as sunflower seeds and nautilus shells in nature.
+ */
+function strategyGoldenAngle(seed, count, chromaMode, lock) {
+  const GOLDEN_ANGLE = 137.50776405003785;
+  const base = rgbToOklch(seed);
+  return Array.from({length: count}, (_, i) =>
+    toHex(seed, chromaMode, lock, { ...base, h: wrapHue(base.h + i * GOLDEN_ANGLE) })
+  );
+}
+
+/**
+ * Tonal Scale — fixed hue + chroma, lightness distributed from light to dark.
+ * The same algorithm behind Tailwind CSS shades and Material You tonal palettes.
+ * Chroma follows a gentle bell curve, peaking around mid-lightness.
+ */
+function strategyTonalScale(seed, count, chromaMode, lock) {
+  const base = rgbToOklch(seed);
+  return Array.from({length: count}, (_, i) => {
+    const t = count === 1 ? 0.5 : i / (count-1);
+    const L = 0.93 - t * 0.81;
+    const cBoost = 1 - Math.abs(t - 0.45) * 0.55;
+    return toHex(seed, chromaMode, lock === 'source' ? 'source' : lock, { ...base, L, C: base.C * cBoost });
+  });
+}
+
+/**
+ * Cubehelix — Dave Green's 1979 algorithm that spirals through RGB space
+ * while maintaining constant perceived luminance. Prints cleanly in greyscale.
+ * Uses the seed's hue as the starting angle.
+ */
+function strategyCubehelix(seed, count, chromaMode, lock) {
+  const baseLch = rgbToOklch(seed);
+  const startAngle = baseLch.h;
+  const rotations = count > 5 ? 1.5 : 1.0;
+  const saturation = 1.2;
+  return Array.from({length: count}, (_, i) => {
+    const t = i / (count - 1 || 1);
+    const angle = ((startAngle + 120 + rotations * 360 * t) * Math.PI) / 180;
+    const amp = saturation * t * (1-t) / 2;
+    const L = clamp(t, 0.1, 0.92);
+    const rgb = {
+      r: Math.round(clamp(gammaEncode(clamp(L + amp*(-0.14861*Math.cos(angle) + 1.78277*Math.sin(angle)), 0, 1)), 0, 1)*255),
+      g: Math.round(clamp(gammaEncode(clamp(L + amp*(-0.29227*Math.cos(angle) - 0.90649*Math.sin(angle)), 0, 1)), 0, 1)*255),
+      b: Math.round(clamp(gammaEncode(clamp(L + amp*( 1.97294*Math.cos(angle)),                           0, 1)), 0, 1)*255),
+    };
+    return toHex(rgb, chromaMode, lock);
+  });
+}
+
+/**
+ * Split Complement — seed + the two hues flanking its complement (±30°).
+ * More dynamic than analogous, less jarring than full complement.
+ */
+function strategySplitComplement(seed, count, chromaMode, lock) {
+  const base = rgbToOklch(seed);
+  const anchors = [base, {...base, h: wrapHue(base.h+150)}, {...base, h: wrapHue(base.h+210)}];
+  return Array.from({length: count}, (_, i) => {
+    const anchor = anchors[i % anchors.length];
+    const step = Math.floor(i / anchors.length);
+    return toHex(seed, chromaMode, lock, { ...anchor, L: clamp(anchor.L - step*0.18 + 0.09, 0.1, 0.92) });
+  });
+}
+
+/**
+ * Duotone — interpolates hue and lightness between two anchor colors ~120° apart,
+ * with a chroma bell curve peaking in the middle. Spotify/editorial aesthetic.
+ */
+function strategyDuotone(seed, count, chromaMode, lock) {
+  const base = rgbToOklch(seed);
+  return Array.from({length: count}, (_, i) => {
+    const t = i / (count-1 || 1);
+    return toHex(seed, chromaMode, lock, {
+      L: 0.85 - t * 0.62,
+      C: base.C * (0.4 + Math.sin(t * Math.PI) * 0.65),
+      h: wrapHue(base.h + t * 120),
+    });
+  });
+}
+
+/**
+ * Warm–Cool Tension — warm tones on one end, cool on the other, desaturated neutral pivot.
+ * Mimics the "orange and teal" color grade ubiquitous in Hollywood blockbusters.
+ */
+function strategyWarmCool(seed, count, chromaMode, lock) {
+  const base = rgbToOklch(seed);
+  const isWarm = (base.h >= 0 && base.h < 100) || base.h >= 300;
+  const warmH = isWarm ? base.h : wrapHue(base.h + 180);
+  const coolH = wrapHue(warmH + 180);
+  return Array.from({length: count}, (_, i) => {
+    const t = i / (count-1 || 1);
+    const h = t < 0.5
+      ? wrapHue(warmH + t*2*20)
+      : wrapHue(coolH - (1-t)*2*20);
+    const C = base.C * (0.25 + Math.abs(t - 0.5) * 1.5);
+    const L = 0.3 + t * 0.52;
+    return toHex(seed, chromaMode, lock, { L, C, h });
+  });
+}
+
+/**
+ * Earthy / Natural — nudges toward warm earthy hues (50–80° OKLCH),
+ * reduces chroma, distributes lightness from cream to deep brown.
+ */
+function strategyEarthy(seed, count, chromaMode, lock) {
+  const base = rgbToOklch(seed);
+  const earthyH = base.h + (65 - ((base.h + 360) % 120 - 55)) * 0.35;
+  return Array.from({length: count}, (_, i) => {
+    const t = i / (count-1 || 1);
+    return toHex(seed, chromaMode === 'source' ? 'muted' : chromaMode, lock, {
+      L: 0.80 - t * 0.57,
+      C: clamp(base.C * 0.45 + 0.035, 0, 0.11),
+      h: wrapHue(earthyH + Math.sin(i*2.4)*11),
+    });
+  });
+}
+
+/**
+ * Prismatic — high chroma, full hue spectrum sampled at perceptually equal
+ * lightness steps. Think neon signage or candy gradient.
+ */
+function strategyPrismatic(seed, count, chromaMode, lock) {
+  const base = rgbToOklch(seed);
+  const chromaTarget = clamp(base.C * 1.4 + 0.06, 0.14, 0.37);
+  return Array.from({length: count}, (_, i) => {
+    const t = i / (count-1 || 1);
+    return toHex(seed, chromaMode, lock, {
+      L: 0.55 + Math.sin(t * Math.PI) * 0.15,
+      C: chromaTarget,
+      h: wrapHue(base.h + t * 300),
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   STRATEGY REGISTRY
+═══════════════════════════════════════════════════════════ */
+
+/**
+ * @typedef {{ id:string, name:string, desc:string, blurb:string, fn:Function }} PaletteStrategy
+ */
+
+/** @type {PaletteStrategy[]} */
+const STRATEGIES = [
+  { id:'golden',      name:'Golden Angle',   desc:'137.5° irrational step',
+    blurb:'Advances hue by the golden angle (≈137.508°) each step — the same angle between seeds on a sunflower. Because this angle is irrational relative to 360°, colors never cluster and each new swatch is maximally distinct from all previous ones. Often the most interesting result.',
+    fn: strategyGoldenAngle },
+  { id:'tonal',       name:'Tonal Scale',    desc:'one hue, many shades',
+    blurb:'Holds the seed\'s hue and chroma constant while distributing lightness from near-white (0.93) to near-black (0.12) — exactly how Tailwind CSS and Material You generate their 50–950 shade families. Use this when building a design system color token.',
+    fn: strategyTonalScale },
+  { id:'complement',  name:'Complement',     desc:'opposite hue poles',
+    blurb:'Takes the seed color and its 180° OKLCH opposite, then spreads tonal steps around each pole. Because OKLCH is perceptually uniform, both sides look equally bright — unlike HSL complement which often makes one side look dim and muddy.',
+    fn: strategyComplement },
+  { id:'analogous',   name:'Analogous',      desc:'neighboring hues',
+    blurb:'Steps through adjacent hues (±20°–50° per step) in OKLCH. Produces naturally harmonious, cohesive palettes that feel like they belong to the same moment — think sunset gradients or forest greens. Step width adapts automatically to swatch count.',
+    fn: strategyAnalogous },
+  { id:'evenhues',    name:'N-adic',         desc:'360/n equal steps',
+    blurb:'Distributes n hues evenly around the OKLCH hue wheel. At 3 swatches = classic triadic, at 4 = tetradic (square), at 6 = hexadic. Every hue is perceptually equidistant from its neighbors — something HSL\'s triadic can\'t guarantee.',
+    fn: strategyEvenHues },
+  { id:'cubehelix',   name:'Cubehelix',      desc:'constant-brightness spiral',
+    blurb:'Dave Green\'s 1979 algorithm spirals through RGB space while maintaining constant perceived luminance. Originally for greyscale-safe astronomy colormaps. Creates beautiful flowing multi-hue gradients that remain readable when desaturated or printed in black & white.',
+    fn: strategyCubehelix },
+  { id:'splitcomp',   name:'Split-Comp',     desc:'complement ±30°',
+    blurb:'Flanks the complement with two hues ±30° away instead of landing directly opposite. Higher contrast than analogous, less jarring than a full complement. A popular three-color trick in editorial illustration and game UI design.',
+    fn: strategySplitComplement },
+  { id:'duotone',     name:'Duotone',        desc:'two hues, graduated',
+    blurb:'Interpolates hue and lightness between two anchor colors ~120° apart in OKLCH, with a chroma bell-curve that peaks mid-transition. Mimics the editorial duotone effect popularized in Spotify\'s branding — sophisticated and distinctly modern.',
+    fn: strategyDuotone },
+  { id:'warmcool',    name:'Warm–Cool',      desc:'cinematic tension',
+    blurb:'Splits the palette between warm tones (orange-reds) and cool tones (blue-greens) with a desaturated neutral pivot. This "orange and teal" split is the most common color grade in Hollywood blockbusters and gives images immediate visual contrast.',
+    fn: strategyWarmCool },
+  { id:'earthy',      name:'Earthy',         desc:'natural muted tones',
+    blurb:'Nudges the seed toward warm earthy hues (50–80° OKLCH) and reduces chroma significantly, then distributes lightness from cream to deep brown. Ideal for organic brands, artisanal packaging, or anything that should feel grounded and material.',
+    fn: strategyEarthy },
+  { id:'prismatic',   name:'Prismatic',      desc:'high-chroma full spectrum',
+    blurb:'Samples 300° of the hue wheel at high chroma while keeping perceptual lightness roughly constant via OKLCH. Produces vivid, neon-adjacent palettes for bold branding, UI accents, or any context where you want maximum visual energy.',
+    fn: strategyPrismatic },
+];
+
+/* ═══════════════════════════════════════════════════════════
+   CONTRAST & CLIPBOARD
+═══════════════════════════════════════════════════════════ */
+
+/**
+ * WCAG relative luminance of an RGB color.
+ * @param {{r:number,g:number,b:number}} rgb @returns {number} 0–1
+ */
+const relativeLuminance = ({r,g,b}) =>
+  0.2126*linearize(r/255) + 0.7152*linearize(g/255) + 0.0722*linearize(b/255);
+
+/**
+ * '#000' or '#fff', whichever has higher contrast against bgRgb.
+ * @param {{r:number,g:number,b:number}} bgRgb @returns {'#000'|'#fff'}
+ */
+const contrastText = bgRgb => relativeLuminance(bgRgb) > 0.35 ? '#000' : '#fff';
+
+/**
+ * Copy text to clipboard and flash the toast notification.
  * @param {string} text
  */
 function copyToClipboard(text) {
   navigator.clipboard.writeText(text).catch(() => {});
-  const toast = document.getElementById('copy-toast');
-  toast.textContent = `Copied ${text}`;
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 1800);
+  const t = document.getElementById('copy-toast');
+  t.textContent = `Copied ${text}`;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
 }
 
-/* ─────────────────────────────────────────────────────────────
+/* ═══════════════════════════════════════════════════════════
    RENDER HELPERS
-───────────────────────────────────────────────────────────── */
+═══════════════════════════════════════════════════════════ */
 
 /**
  * Render the downsampled pixel grid into #pixel-grid.
- * @param {{r:number, g:number, b:number}[][]} grid
- * @param {number} cols
+ * @param {{r:number,g:number,b:number}[][]} grid @param {number} cols
  */
 function renderPixelGrid(grid, cols) {
   const container = document.getElementById('pixel-grid');
-  const cellSize = Math.min(200, Math.floor(320 / cols));
-  container.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
+  const sz = Math.min(200, Math.floor(320/cols));
+  container.style.gridTemplateColumns = `repeat(${cols}, ${sz}px)`;
   container.innerHTML = '';
-  for (const row of grid) {
-    for (const cell of row) {
+  for (const row of grid) for (const cell of row) {
+    const div = document.createElement('div');
+    div.className = 'pixel-cell';
+    if (!cell) {
+      // Transparent cell — show as checkerboard
+      div.style.cssText = `background:repeating-conic-gradient(#555 0% 25%,#333 0% 50%) 0 0/8px 8px;width:${sz}px;height:${sz}px;cursor:default`;
+      div.dataset.hex = 'transparent';
+    } else {
       const hex = rgbToHex(cell);
-      const div = document.createElement('div');
-      div.className = 'pixel-cell';
-      div.style.background = hex;
-      div.style.width = div.style.height = cellSize + 'px';
+      div.style.cssText = `background:${hex};width:${sz}px;height:${sz}px`;
       div.dataset.hex = hex;
       div.addEventListener('click', () => copyToClipboard(hex));
-      container.appendChild(div);
     }
+    container.appendChild(div);
   }
 }
 
 /**
- * Render the extracted dominant colors into #color-strip.
- * @param {{r:number, g:number, b:number}[]} colors
+ * Render extracted color chips into #color-strip supporting multi-select (up to MAX_SEEDS).
+ * Selected chips show a numbered badge indicating selection order.
+ * Clicking a selected chip deselects it; clicking unselected selects it
+ * (up to MAX_SEEDS). At least one chip must always remain selected.
+ * @param {{r:number,g:number,b:number}[]} colors
+ * @param {Set<number>} selectedIdxs
+ * @param {function():void} onChange - called after selection changes
  */
-function renderExtractedColors(colors) {
+function renderExtractedColors(colors, selectedIdxs, onChange) {
   const strip = document.getElementById('color-strip');
   strip.innerHTML = '';
-  for (const color of colors) {
+  // Build ordered list of selection (order matters for badge numbers)
+  const selOrder = [...selectedIdxs];
+
+  colors.forEach((color, i) => {
     const hex = rgbToHex(color);
+    const orderPos = selOrder.indexOf(i); // -1 if not selected
+    const isSelected = orderPos !== -1;
+
     const chip = document.createElement('div');
-    chip.className = 'color-chip';
+    chip.className = 'color-chip' + (isSelected ? ' seed-selected' : '');
     chip.innerHTML = `
-      <div class="swatch" style="background:${hex}"></div>
+      <div class="swatch" style="background:${hex}">
+        ${isSelected ? `<span class="seed-badge">${orderPos + 1}</span>` : ''}
+      </div>
       <span class="hex">${hex}</span>
     `;
-    chip.addEventListener('click', () => copyToClipboard(hex));
+
+    chip.addEventListener('click', () => {
+      if (isSelected) {
+        // Deselect — but keep at least one
+        if (selectedIdxs.size > 1) {
+          selectedIdxs.delete(i);
+          onChange();
+        }
+      } else {
+        if (selectedIdxs.size >= MAX_SEEDS) {
+          // Remove the oldest selection (first in set iteration order)
+          const oldest = selectedIdxs.values().next().value;
+          selectedIdxs.delete(oldest);
+        }
+        selectedIdxs.add(i);
+        onChange();
+      }
+    });
     strip.appendChild(chip);
+  });
+
+  // Update hint text
+  const hint = document.getElementById('seed-hint');
+  if (colors.length > 1) {
+    hint.style.display = 'block';
+    const n = selectedIdxs.size;
+    if (n === 1) {
+      hint.innerHTML = `<b>1 seed selected.</b> Click up to ${MAX_SEEDS} colors to blend them — their hues will be mixed in OKLCH space and used as one combined starting point for the palette.`;
+    } else {
+      const hexList = [...selectedIdxs].map(idx => `<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${rgbToHex(colors[idx])};vertical-align:middle;margin:0 2px"></span>`).join('');
+      hint.innerHTML = `<b>${n} seeds blended</b> ${hexList} — their hues are averaged using circular mean in OKLCH space. The palette is generated from that combined color.`;
+    }
+  } else {
+    hint.style.display = 'none';
   }
 }
 
 /**
- * Render a harmony palette as an expandable color bar + hex list.
+ * Render a palette as the expandable color bar and hex badge row.
  * @param {string[]} hexColors
  */
-function renderPaletteRow(hexColors) {
-  const row = document.getElementById('palette-row');
-  const hexList = document.getElementById('palette-hex');
-  row.innerHTML = '';
-  hexList.innerHTML = '';
-
+function renderPaletteBar(hexColors) {
+  const bar = document.getElementById('palette-bar');
+  const badges = document.getElementById('hex-badges');
+  bar.innerHTML = ''; badges.innerHTML = '';
   for (const hex of hexColors) {
     const rgb = hexToRgb(hex);
-    const swatch = document.createElement('div');
-    swatch.className = 'palette-swatch';
-    swatch.style.background = hex;
-    swatch.innerHTML = `<span class="label" style="color:${contrastTextColor(rgb)}">${hex}</span>`;
-    swatch.addEventListener('click', () => copyToClipboard(hex));
-    row.appendChild(swatch);
-
-    const badge = document.createElement('span');
-    badge.style.cssText = `background:${hex};color:${contrastTextColor(rgb)};padding:4px 10px;border-radius:4px;font-size:0.7rem;cursor:pointer;letter-spacing:0.05em;`;
-    badge.textContent = hex;
-    badge.addEventListener('click', () => copyToClipboard(hex));
-    hexList.appendChild(badge);
+    const fg = contrastText(rgb);
+    const sw = document.createElement('div');
+    sw.className = 'palette-swatch';
+    sw.style.background = hex;
+    sw.innerHTML = `<span class="sw-label" style="color:${fg}">${hex}</span>`;
+    sw.addEventListener('click', () => copyToClipboard(hex));
+    bar.appendChild(sw);
+    const b = document.createElement('span');
+    b.className = 'hex-badge';
+    b.style.cssText = `background:${hex};color:${fg}`;
+    b.textContent = hex;
+    b.addEventListener('click', () => copyToClipboard(hex));
+    badges.appendChild(b);
   }
 }
 
 /**
- * Build the harmony tab buttons and wire up click handlers.
- * @param {Object.<string, string[]>} harmonies
- * @param {string} [activeKey] - Name of the initially active tab
+ * Build the strategy button grid.
+ * @param {string} activeId @param {function(string):void} onSelect
  */
-function renderHarmonyTabs(harmonies, activeKey) {
-  const tabsEl = document.getElementById('harmony-tabs');
-  tabsEl.innerHTML = '';
-  const keys = Object.keys(harmonies);
-  const first = activeKey || keys[0];
-
-  for (const name of keys) {
+function renderStrategyGrid(activeId, onSelect) {
+  const grid = document.getElementById('strategy-grid');
+  grid.innerHTML = '';
+  for (const strat of STRATEGIES) {
     const btn = document.createElement('button');
-    btn.className = 'tab' + (name === first ? ' active' : '');
-    btn.textContent = name;
-    btn.addEventListener('click', () => {
-      tabsEl.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      renderPaletteRow(harmonies[name]);
-    });
-    tabsEl.appendChild(btn);
+    btn.className = 'strat-btn' + (strat.id === activeId ? ' active' : '');
+    btn.innerHTML = `<span class="strat-name">${strat.name}</span><span class="strat-desc">${strat.desc}</span>`;
+    btn.addEventListener('click', () => onSelect(strat.id));
+    grid.appendChild(btn);
   }
-
-  renderPaletteRow(harmonies[first]);
 }
 
-/* ─────────────────────────────────────────────────────────────
-   MAIN ANALYSIS PIPELINE
-───────────────────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════
+   STATE & MAIN PIPELINE
+═══════════════════════════════════════════════════════════ */
 
 let loadedImage = null;
+let dominantColors = [];
+/** @type {Set<number>} indices of selected seed colors (max 3) */
+let activeSeedIdxs = new Set([0]);
+let activeStrategyId = 'golden';
+
+/** Max seeds selectable at once */
+const MAX_SEEDS = 3;
 
 /**
- * Full pipeline: downsample → cluster → render grid, chips, harmonies.
+ * Blend multiple colors into one by averaging in OKLCH space.
+ * Hue is averaged using circular mean to avoid wrap-around artifacts
+ * (e.g. 10° and 350° should average to 0°, not 180°).
+ * @param {{r:number,g:number,b:number}[]} colors
+ * @returns {{r:number,g:number,b:number}}
+ */
+function blendColorsOklch(colors) {
+  if (colors.length === 1) return colors[0];
+  const lchs = colors.map(rgbToOklch);
+  const L = lchs.reduce((s, c) => s + c.L, 0) / lchs.length;
+  const C = lchs.reduce((s, c) => s + c.C, 0) / lchs.length;
+  // Circular mean for hue
+  const sinSum = lchs.reduce((s, c) => s + Math.sin(c.h * Math.PI / 180), 0);
+  const cosSum = lchs.reduce((s, c) => s + Math.cos(c.h * Math.PI / 180), 0);
+  const h = wrapHue(Math.atan2(sinSum, cosSum) * 180 / Math.PI);
+  return oklchToRgb({ L, C, h });
+}
+
+/**
+ * Regenerate the palette from current settings — called on every control change.
+ */
+function regeneratePalette() {
+  if (!dominantColors.length) return;
+  // Blend selected seeds in OKLCH space
+  const selectedColors = [...activeSeedIdxs].map(i => dominantColors[i]);
+  const seed = blendColorsOklch(selectedColors);
+  const count = parseInt(document.getElementById('sw-count').value, 10);
+  const chromaMode = document.getElementById('chroma-mode').value;
+  const lock = document.getElementById('lightness-lock').value;
+  const strat = STRATEGIES.find(s => s.id === activeStrategyId) || STRATEGIES[0];
+  renderPaletteBar(strat.fn(seed, count, chromaMode, lock));
+  document.getElementById('strat-blurb').textContent = strat.blurb;
+}
+
+/**
+ * Full analysis pipeline: downsample → k-means → render grid, chips, and palette.
  */
 function analyzeImage() {
   if (!loadedImage) return;
-
   const gridSize  = parseInt(document.getElementById('grid-size').value, 10);
   const colorCount = parseInt(document.getElementById('color-count').value, 10);
 
-  // 1. Downsample
   const grid = downsampleImage(loadedImage, gridSize, gridSize);
-
-  // 2. Render pixel grid
   renderPixelGrid(grid, gridSize);
-  const gridWrap = document.getElementById('pixel-grid-wrap');
-  gridWrap.classList.add('visible');
+  document.getElementById('pixel-grid-wrap').classList.add('visible');
 
-  // 3. K-means cluster to find dominant colors
-  const allPixels = flattenGrid(grid);
-  const dominant = colorCount === 1
+  dominantColors = colorCount === 1
     ? [averageGridColor(grid)]
-    : kMeansColors(allPixels, colorCount);
+    : kMeansColors(grid.flat().filter(Boolean), colorCount);
+  activeSeedIdxs = new Set([0]);
 
-  // 4. Render extracted colors
-  renderExtractedColors(dominant);
+  // Seed chip renderer (re-renders itself on selection change)
+  function renderSeeds() {
+    renderExtractedColors(dominantColors, activeSeedIdxs, () => {
+      renderSeeds();
+      regeneratePalette();
+    });
+  }
+  renderSeeds();
   document.getElementById('extracted-wrap').style.display = 'block';
 
-  // 5. Generate harmonies from the first (most representative) color
-  const baseColor = dominant[0];
-  const harmonies = generateAllHarmonies(baseColor);
-  renderHarmonyTabs(harmonies);
+  // Strategy grid (self-referencing)
+  function renderStrats() {
+    renderStrategyGrid(activeStrategyId, (id) => {
+      activeStrategyId = id;
+      renderStrats();
+      regeneratePalette();
+    });
+  }
+  renderStrats();
   document.getElementById('harmony-wrap').style.display = 'block';
+  regeneratePalette();
 }
 
-/* ─────────────────────────────────────────────────────────────
+/* ═══════════════════════════════════════════════════════════
    EVENT WIRING
-───────────────────────────────────────────────────────────── */
+═══════════════════════════════════════════════════════════ */
 
 document.getElementById('file-input').addEventListener('change', (e) => {
   const file = e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = (ev) => {
+  reader.onload = ev => {
     const img = new Image();
     img.onload = () => {
       loadedImage = img;
@@ -978,20 +1213,130 @@ gridSlider.addEventListener('input', () => {
   document.getElementById('grid-val2').textContent = gridSlider.value;
 });
 
+const swSlider = document.getElementById('sw-count');
+swSlider.addEventListener('input', () => {
+  document.getElementById('sw-count-val').textContent = swSlider.value;
+  regeneratePalette();
+});
+
+document.getElementById('chroma-mode').addEventListener('change', regeneratePalette);
+document.getElementById('lightness-lock').addEventListener('change', regeneratePalette);
 document.getElementById('analyze-btn').addEventListener('click', analyzeImage);
 
-// Drag-and-drop
 const dz = document.getElementById('dropzone');
-dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragging'); });
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragging'); });
 dz.addEventListener('dragleave', () => dz.classList.remove('dragging'));
-dz.addEventListener('drop', (e) => {
-  e.preventDefault();
-  dz.classList.remove('dragging');
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('dragging');
   const file = e.dataTransfer.files[0];
-  if (!file || !file.type.startsWith('image/')) return;
+  if (!file?.type.startsWith('image/')) return;
   document.getElementById('file-input').files = e.dataTransfer.files;
   document.getElementById('file-input').dispatchEvent(new Event('change'));
 });
+
+/* ═══════════════════════════════════════════════════════════
+   TOOLTIP SYSTEM
+═══════════════════════════════════════════════════════════ */
+
+/**
+ * Content definitions for each info tooltip.
+ * Key matches the `data-tip` attribute on .info-btn elements.
+ * @type {Object.<string, {title:string, body:string}>}
+ */
+const TOOLTIP_CONTENT = {
+  'grid-size': {
+    title: 'Grid Size',
+    body: 'The image is shrunk down to this many pixels wide × tall (e.g. 4×4 = 16 pixels total). Each pixel becomes one cell in the preview grid. Smaller = faster and more averaged; larger = more detail, more distinct color samples.',
+  },
+  'color-count': {
+    title: 'Color Clusters (K-Means)',
+    body: 'After sampling the grid, a k-means algorithm groups all pixels into N "buckets" of similar color and finds the center of each bucket. The result is the N most representative colors from your image. More clusters = more specific palette seeds to choose from.',
+  },
+  'extracted-colors': {
+    title: 'Seed Colors',
+    body: `Click any swatch to select it as the starting color ("seed") for palette generation. You can select up to ${MAX_SEEDS} colors — when multiple are selected, their hues are blended together using circular averaging in OKLCH color space, creating a unique hybrid seed.`,
+  },
+  'swatches': {
+    title: 'Number of Swatches',
+    body: 'How many colors the generated palette will contain. Most strategies distribute these evenly through hue, lightness, or both. 5 is a good default for UI work; 8–10 is useful for illustrations or data visualization.',
+  },
+  'chroma-mood': {
+    title: 'Chroma Mood',
+    body: `Controls how "colorful" the output palette is by scaling the chroma (C) channel in OKLCH space — the measure of how far a color is from neutral grey.\n\n• Source — keep the image's original saturation level\n• Muted — reduce chroma by ~60%, like faded film photography\n• Vivid — push chroma ~70% higher for bold, punchy colors\n• Pastel — very low chroma + pushed lightness, soft & airy\n• Deep — slightly higher chroma, dramatically darker tones`,
+  },
+  'lightness-lock': {
+    title: 'Lightness Lock',
+    body: `Overrides the lightness (L) of every swatch in the palette to a specific range, regardless of what the strategy generates. Useful when you need colors that fit a specific role:\n\n• Source — don't override, use what the strategy gives\n• Light — 0.72–0.95 range, good for backgrounds and tints\n• Mid — 0.42–0.64 range, good for icons and accent colors\n• Dark — 0.10–0.36 range, good for headlines and bold type`,
+  },
+};
+
+/**
+ * Create the single shared tooltip DOM element and wire up all .info-btn elements.
+ * Uses mouse position for placement, with edge-detection to avoid overflow.
+ */
+function initTooltips() {
+  const box = document.createElement('div');
+  box.className = 'tooltip-box';
+  document.body.appendChild(box);
+
+  let hideTimer = null;
+
+  /**
+   * Position the tooltip near the mouse, flipping if near screen edges.
+   * @param {MouseEvent} e
+   */
+  function positionTooltip(e) {
+    const pad = 12;
+    const bw = box.offsetWidth || 280;
+    const bh = box.offsetHeight || 100;
+    let x = e.clientX + 16;
+    let y = e.clientY + 16;
+    if (x + bw > window.innerWidth - pad) x = e.clientX - bw - 16;
+    if (y + bh > window.innerHeight - pad) y = e.clientY - bh - 16;
+    box.style.left = x + 'px';
+    box.style.top  = y + 'px';
+  }
+
+  document.querySelectorAll('.info-btn').forEach(btn => {
+    const key = btn.dataset.tip;
+    const content = TOOLTIP_CONTENT[key];
+    if (!content) return;
+
+    btn.addEventListener('mouseenter', (e) => {
+      clearTimeout(hideTimer);
+      box.innerHTML = `<strong>${content.title}</strong>${content.body.replace(/\n/g, '<br>')}`;
+      box.classList.add('visible');
+      positionTooltip(e);
+    });
+
+    btn.addEventListener('mousemove', positionTooltip);
+
+    btn.addEventListener('mouseleave', () => {
+      hideTimer = setTimeout(() => box.classList.remove('visible'), 120);
+    });
+
+    // Also support tap on mobile
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (box.classList.contains('visible') && box.dataset.activeKey === key) {
+        box.classList.remove('visible');
+      } else {
+        clearTimeout(hideTimer);
+        box.innerHTML = `<strong>${content.title}</strong>${content.body.replace(/\n/g, '<br>')}`;
+        box.dataset.activeKey = key;
+        box.classList.add('visible');
+        positionTooltip(e);
+      }
+    });
+  });
+
+  // Close on outside click
+  document.addEventListener('click', () => {
+    hideTimer = setTimeout(() => box.classList.remove('visible'), 80);
+  });
+}
+
+initTooltips();
 </script>
 </body>
 </html>
